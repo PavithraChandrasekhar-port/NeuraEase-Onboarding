@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>NeuraEase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=115" />
+</head>
+<body>
+  <div class="stage">
+  <div class="device">
+    <main class="screen" id="app" data-option="2">
+
+      <!-- ========== PART 1 / OPTION 1 ========== -->
+      <section class="splash option" id="splash" data-option="1" aria-label="Part 1 — Onboarding option 1" hidden>
+        <div class="edge-glow" aria-hidden="true"><i class="edge-wash"></i><i class="edge-bloom"></i><i class="edge-soft"></i><i class="edge-core"></i></div>
+
+        <span class="pulse-ring" aria-hidden="true"></span>
+        <span class="pulse-ring pulse-ring-2" aria-hidden="true"></span>
+
+        <div class="char" style="--w:98px;  --left:8px;   --top:120px; --phase:0; --rot:-10deg"><img src="assets/chars/blue.png"   alt="" /></div>
+        <div class="char" style="--w:100px; --left:96px;  --top:250px; --phase:3; --rot:8deg"><img src="assets/chars/brown.png"  alt="" /></div>
+        <div class="char" style="--w:110px; --left:192px; --top:170px; --phase:1; --rot:-8deg"><img src="assets/chars/mint.png"   alt="" /></div>
+        <div class="char" style="--w:104px; --left:288px; --top:105px; --phase:4; --rot:10deg"><img src="assets/chars/purple.png" alt="" /></div>
+        <div class="char" style="--w:70px;  --left:326px; --top:300px; --phase:2; --rot:-12deg"><img src="assets/chars/pink.png"   alt="" /></div>
+
+        <div class="lockup">
+          <img class="mark" src="assets/logo-mark.png?v=70" alt="" />
+          <div class="word-clip">
+            <span class="word">neuraease</span>
+          </div>
+        </div>
+
+        <div class="pager" aria-label="Page 1 of 4">
+          <span class="dot is-active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+
+        <button class="cta" type="button" data-go-perms>
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+          <span>Sign In with Google</span>
+        </button>
+      </section>
+
+      <!-- ========== PART 1 / OPTION 2: splash → onboarding carousel ========== -->
+      <section class="opt2 option" id="opt2" data-option="2" aria-label="Part 1 — Onboarding">
+        <!-- Same splash lockup as Option 1; no glow / no haptic -->
+        <div class="lockup opt2-lockup">
+          <img class="mark" src="assets/logo-mark.png?v=70" alt="" />
+          <div class="word-clip">
+            <span class="word">neuraease</span>
+          </div>
+        </div>
+
+        <div class="opt2-home">
+          <!-- Background swashes — exact shapes from reference, drawn from off-screen -->
+          <canvas class="swashes" id="swashes" width="402" height="874" aria-hidden="true"></canvas>
+
+          <img class="opt2-mark" src="assets/logo-mark.png?v=70" alt="" />
+
+          <!-- Full cluster on pages 1 & 3; mint hero takes over on page 2 -->
+          <div class="cluster-fixed" id="cluster-page" aria-hidden="true">
+            <img class="cluster-img" src="assets/chars/cluster.png" alt="" />
+            <!-- lids over open eyes only (blue, purple, brown) -->
+            <i class="lid" style="--x:27.0%; --y:31.7%; --ew:7.2%; --eh:11.9%; --fill:#7ea0d6; --bd:0ms"></i>
+            <i class="lid" style="--x:37.6%; --y:31.7%; --ew:7.2%; --eh:11.9%; --fill:#7ea0d6; --bd:0ms"></i>
+            <i class="lid" style="--x:60.7%; --y:37.2%; --ew:4.8%; --eh:3.9%; --fill:#c881ba; --bd:1100ms"></i>
+            <i class="lid" style="--x:66.0%; --y:37.2%; --ew:4.0%; --eh:3.9%; --fill:#c881ba; --bd:1100ms"></i>
+            <i class="lid" style="--x:20.3%; --y:66.1%; --ew:5.2%; --eh:9.7%; --fill:#ad7439; --bd:2200ms"></i>
+            <i class="lid" style="--x:26.0%; --y:66.1%; --ew:5.2%; --eh:9.7%; --fill:#ad7439; --bd:2200ms"></i>
+          </div>
+
+          <div class="mint-hero" id="mint-hero" aria-hidden="true">
+            <img src="assets/chars/mint.png" alt="" />
+          </div>
+
+          <!-- Page 3: pink overwhelm character + exclamation ticks -->
+          <div class="pink-hero" id="pink-hero" aria-hidden="true">
+            <img class="pink-img" src="assets/chars/pink-hero.png?v=70" alt="" />
+          </div>
+
+          <div class="opt2-slider" id="opt2-slider">
+            <div class="opt2-track" id="opt2-track">
+              <article class="opt2-slide">
+                <h1>Your neurodivergent<br />experience is uniquely yours.</h1>
+                <p>Get to know your nervous system, recognise its changing states, and understand what your body needs.</p>
+              </article>
+              <article class="opt2-slide">
+                <h1>Learn to listen to your body before it leads you to burnout</h1>
+                <p>Understand what drains your energy, recognise your limits, and find ways to pace yourself.</p>
+              </article>
+              <article class="opt2-slide">
+                <h1>Recognise what overwhelms your nervous system</h1>
+                <p>Explore what’s overwhelming your senses and discover what helps you feel more at ease.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="pager opt2-pager" id="opt2-pager" aria-label="Page 1 of 3">
+            <button class="dot is-active" type="button" aria-label="Page 1" data-page="0"></button>
+            <button class="dot" type="button" aria-label="Page 2" data-page="1"></button>
+            <button class="dot" type="button" aria-label="Page 3" data-page="2"></button>
+          </div>
+
+          <button class="cta" type="button" data-go-perms>
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+            <span>Sign In with Google</span>
+          </button>
+
+          <p class="legal">By continuing, you agree to our <a href="https://neuraease.com/terms-of-service" data-tray="terms">Terms of Service</a> and <a href="https://neuraease.com/privacy-policy" data-tray="privacy">Privacy Policy</a>.</p>
+        </div>
+      </section>
+
+      <!-- ========== Key Permissions (after intro, before Optional / Meet Tuno) ========== -->
+      <section class="perms option" id="perms" data-part="perms" aria-label="Key Permissions" hidden>
+        <header class="perms-header">
+          <p class="perms-eyebrow">Lets get you set up</p>
+          <h1 class="perms-title">Key Permissions</h1>
+          <p class="perms-desc">These permissions help NeuraEase understand your body, sensory environment, and&nbsp;patterns.</p>
+          <div class="privacy-note">
+            <p class="privacy-note-line">
+              <span>Your data always stays private</span>
+              <button class="privacy-note-info" type="button" aria-expanded="false" aria-controls="perms-privacy-panel" aria-label="Privacy details">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6.25" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M7 6.2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="7" cy="4.2" r="0.85" fill="currentColor"/>
+                </svg>
+              </button>
+            </p>
+            <div class="privacy-note-panel" id="perms-privacy-panel" role="region" aria-label="Privacy assurances" hidden>
+              <ul class="privacy-note-list">
+                <li class="privacy-note-item">
+                  <span class="privacy-note-icon" aria-hidden="true">
+                    <img src="assets/icon-hipaa.png?v=77" width="22" height="22" alt="" />
+                  </span>
+                  <span class="privacy-note-label">HIPAA compliant</span>
+                </li>
+                <li class="privacy-note-item">
+                  <span class="privacy-note-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path d="M8.2 7.2 4.8 12l3.4 4.8M15.8 7.2 19.2 12l-3.4 4.8M13.4 6.5l-2.8 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="privacy-note-label">TLS 1.3 encryption<br>in transit</span>
+                </li>
+                <li class="privacy-note-item">
+                  <span class="privacy-note-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8.2a3.5 3.5 0 0 1 7 0v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor"/></svg>
+                  </span>
+                  <span class="privacy-note-label">AES-256 encryption<br>at rest</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <div class="perm-carousel" id="perm-carousel" aria-roledescription="carousel" aria-label="Permission cards">
+          <div class="perm-track" id="perm-track">
+            <!-- cards injected / cloned for infinite loop -->
+          </div>
+        </div>
+
+        <button class="perm-cta" id="perm-cta" type="button" data-state="give">
+          <span class="perm-cta-icon" aria-hidden="true">
+            <!-- lock -->
+            <svg class="icon-lock" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4.5 7V5.2a3.5 3.5 0 0 1 7 0V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="3" y="7" width="10" height="7.5" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="10.6" r="1.1" fill="currentColor"/></svg>
+            <!-- spinner -->
+            <svg class="icon-spin" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="2" opacity="0.2"/><path d="M16 9a7 7 0 0 0-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <!-- check -->
+            <svg class="icon-check" width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 9.2 7.8 11.5 12.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="perm-cta-label">Give access</span>
+        </button>
+      </section>
+
+      <!-- ========== Optional Permissions ========== -->
+      <section class="optional option" id="optional" data-part="optional" aria-label="Optional Permissions" hidden>
+        <nav class="optional-nav" aria-label="Permission progress">
+          <button class="optional-back" id="optional-back" type="button" hidden>
+            <img class="optional-back-icon" src="assets/glyphs/chevron-left.svg" width="16" height="16" alt="" />
+            <span>Back</span>
+          </button>
+          <span class="optional-progress" id="optional-progress">Permission 1 of 5</span>
+          <button class="optional-skip-all" id="optional-skip-all" type="button">Skip All</button>
+        </nav>
+
+        <header class="optional-header">
+          <p class="optional-step" id="optional-step-label">Lets get you set up</p>
+          <h1 class="optional-title">Optional Permissions</h1>
+          <p class="optional-desc">Helps NeuraEase understand your triggers.</p>
+          <div class="privacy-note">
+            <p class="privacy-note-line">
+              <span>Your data always stays private</span>
+              <button class="privacy-note-info" type="button" aria-expanded="false" aria-controls="optional-privacy-panel" aria-label="Privacy details">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="6.25" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M7 6.2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="7" cy="4.2" r="0.85" fill="currentColor"/>
+                </svg>
+              </button>
+            </p>
+            <div class="privacy-note-panel" id="optional-privacy-panel" role="region" aria-label="Privacy assurances" hidden>
+              <ul class="privacy-note-list">
+                <li class="privacy-note-item">
+                  <span class="privacy-note-icon" aria-hidden="true">
+                    <img src="assets/icon-hipaa.png?v=77" width="22" height="22" alt="" />
+                  </span>
+                  <span class="privacy-note-label">HIPAA compliant</span>
+                </li>
+                <li class="privacy-note-item">
+                  <span class="privacy-note-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path d="M8.2 7.2 4.8 12l3.4 4.8M15.8 7.2 19.2 12l-3.4 4.8M13.4 6.5l-2.8 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span class="privacy-note-label">TLS 1.3 encryption<br>in transit</span>
+                </li>
+                <li class="privacy-note-item">
+                  <span class="privacy-note-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8.2a3.5 3.5 0 0 1 7 0v2.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15.2" r="1.2" fill="currentColor"/></svg>
+                  </span>
+                  <span class="privacy-note-label">AES-256 encryption<br>at rest</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </header>
+
+        <div class="optional-list" id="optional-list">
+          <div class="optional-rail" aria-hidden="true">
+            <span class="optional-rail-track"></span>
+            <span class="optional-rail-fill" id="optional-rail-fill"></span>
+          </div>
+          <ul class="optional-items" id="optional-items">
+            <!-- filled by app.js -->
+          </ul>
+        </div>
+
+        <div class="optional-actions">
+          <button class="optional-enable" id="optional-enable" type="button" data-state="idle">
+            <span class="optional-enable-spin" aria-hidden="true"></span>
+            <span class="optional-enable-check" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.2 5.8 10 11 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="optional-enable-label" id="optional-enable-label">Enable notifications</span>
+            <img class="optional-enable-chevron" src="assets/glyphs/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true" />
+          </button>
+          <button class="optional-next" id="optional-next" type="button" hidden>
+            <span>Next</span>
+            <img class="optional-next-chevron" src="assets/glyphs/chevron-right.svg" width="16" height="16" alt="" aria-hidden="true" />
+          </button>
+          <button class="optional-skip" id="optional-skip" type="button">Not now</button>
+        </div>
+      </section>
+
+      <canvas class="confetti" id="confetti" width="402" height="874" aria-hidden="true"></canvas>
+
+      <!-- ========== Meet Tuno ========== -->
+      <section class="welcome option" id="welcome" data-part="welcome" aria-label="Meet Tuno" hidden>
+        <nav class="welcome-nav" aria-label="Meet Tuno navigation">
+          <button class="welcome-back" id="welcome-back" type="button">
+            <img class="welcome-back-icon" src="assets/glyphs/chevron-left.svg" width="16" height="16" alt="" />
+            <span>Back</span>
+          </button>
+        </nav>
+
+        <div class="welcome-body">
+          <header class="welcome-header">
+            <p class="welcome-eyebrow">Welcome to NeuraEase</p>
+            <div class="welcome-intro">
+              <h1 class="welcome-title">Meet Tuno</h1>
+              <p class="welcome-desc">Tuno AI is here to support you in your journey to understanding your nervous system.</p>
+            </div>
+          </header>
+
+          <div class="tuno-stage" id="tuno-stage" aria-hidden="true">
+            <img class="tuno-state is-active" data-state="steady"     src="assets/chars/states/steady.png?v=110"     alt="" />
+            <img class="tuno-state"           data-state="building"   src="assets/chars/states/building.png?v=110"   alt="" />
+            <img class="tuno-state"           data-state="strained"   src="assets/chars/states/strained.png?v=110"   alt="" />
+            <img class="tuno-state"           data-state="withdrawn"  src="assets/chars/states/withdrawn.png?v=110"  alt="" />
+            <img class="tuno-state"           data-state="depleted"   src="assets/chars/states/depleted.png?v=110"   alt="" />
+            <img class="tuno-state"           data-state="recovering" src="assets/chars/states/recovering.png?v=110" alt="" />
+          </div>
+        </div>
+
+        <button class="ne-btn ne-btn--primary ne-btn--long welcome-next" id="welcome-next" type="button">
+          <span>Next</span>
+          <img class="welcome-next-icon" src="assets/glyphs/chevron-right-primary.svg" width="16" height="16" alt="" />
+        </button>
+      </section>
+
+      <!-- ========== The Basics ========== -->
+      <section class="basics option" id="basics" data-part="basics" aria-label="The Basics" hidden>
+        <nav class="basics-nav">
+          <button class="ne-btn ne-btn--ghost basics-back" id="basics-back" type="button">
+            <img class="basics-back-icon" src="assets/glyphs/chevron-left-ghost.svg" width="16" height="16" alt="" />
+            <span>Back</span>
+          </button>
+          <p class="basics-nav-title type-overline">The Basics</p>
+          <button class="basics-skip type-label" id="basics-skip" type="button">Skip</button>
+        </nav>
+
+        <div class="basics-progress" id="basics-progress" aria-hidden="true">
+          <span class="basics-progress-seg is-filled"></span>
+          <span class="basics-progress-seg"></span>
+          <span class="basics-progress-seg"></span>
+          <span class="basics-progress-seg"></span>
+        </div>
+
+        <div class="basics-tuno" aria-hidden="true">
+          <img src="assets/chars/states/steady.png?v=80" alt="" />
+        </div>
+
+        <div class="basics-stage" id="basics-stage">
+          <!-- steps injected by app.js -->
+        </div>
+
+        <button class="ne-btn ne-btn--primary ne-btn--long basics-next" id="basics-next" type="button" disabled>
+          <span>Next</span>
+          <img class="basics-next-icon" src="assets/glyphs/chevron-right-primary.svg" width="16" height="16" alt="" />
+        </button>
+      </section>
+
+      <!-- ========== Brand reveal (after The Basics) ========== -->
+      <section class="reveal option" id="reveal" data-part="reveal" aria-label="Welcome home" hidden>
+        <div class="reveal-glow" aria-hidden="true"></div>
+        <img class="reveal-mark" src="assets/logo-mark.png?v=80" alt="" />
+        <p class="reveal-word">NeuraEase</p>
+        <p class="reveal-sub">Your map is ready</p>
+      </section>
+
+      <!-- ========== Legal tray (Terms of Service) ========== -->
+      <div class="legal-tray" id="legal-tray" hidden>
+        <button class="legal-tray-backdrop" type="button" aria-label="Dismiss" data-tray-close></button>
+        <div
+          class="legal-tray-sheet"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-tray-title"
+          tabindex="-1"
+        >
+          <header class="legal-tray-header">
+            <button class="ne-icon-border legal-tray-close" type="button" aria-label="Close" data-tray-close>
+              <!-- DS glyph/close — 24×24, stroke 2.5 -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </header>
+          <div class="legal-tray-scroll legal-tray-panel" data-panel="terms" id="legal-panel-terms">
+            <h1 class="legal-tray-title" id="legal-tray-title">Terms of Service</h1>
+
+            <h2 class="legal-tray-h2">NeuraEase Terms of Service</h2>
+            <p class="legal-tray-meta">Last updated: August 24, 2026</p>
+
+            <p class="legal-tray-p">These Terms of Service govern your access to and use of NeuraEase websites, mobile applications, beta programs, waitlists, and related services. NeuraEase Inc. is responsible for the services and these Terms. Brain Morph Technologies Pvt. Ltd. may support NeuraEase as an affiliate, development, operations, or support entity.</p>
+            <p class="legal-tray-p">By using NeuraEase, you agree to these Terms.</p>
+
+            <h3 class="legal-tray-h3">Eligibility</h3>
+            <p class="legal-tray-p">By downloading, accessing, creating an account for, or using NeuraEase, you represent and confirm that you are at least 13 years old. If you are 13 to 17 years old, you represent and confirm that your parent or legal guardian has reviewed these Terms and our <a href="https://neuraease.com/privacy-policy" data-tray="privacy">Privacy Policy</a>, has agreed to your use of NeuraEase, and will provide appropriate supervision for your use of the service. The parent or legal guardian is responsible for the minor’s use of NeuraEase.</p>
+            <p class="legal-tray-p">NeuraEase is not intended for children under 13. If you are under 13, you may not download, access, create an account for, or use NeuraEase. We may ask users or parents/guardians to confirm age, authority, or permission before enabling certain features or responding to account or privacy requests.</p>
+
+            <h3 class="legal-tray-h3">Wellness Service Only</h3>
+            <p class="legal-tray-p">NeuraEase is a wellness and self-understanding tool. It is not a medical device, emergency service, diagnostic tool, clinical decision system, or substitute for a doctor, therapist, crisis service, or other qualified professional.</p>
+            <p class="legal-tray-p">NeuraEase does not diagnose, treat, cure, or prevent any disease or medical condition. NeuraEase does not guarantee prediction or prevention of overload, meltdown, shutdown, anxiety, injury, crisis, or any other event.</p>
+            <p class="legal-tray-p">If you believe you may have a medical emergency or may harm yourself or someone else, contact local emergency services or a qualified crisis service immediately.</p>
+
+            <h3 class="legal-tray-h3">Permissions and Data Sources</h3>
+            <p class="legal-tray-p">Some features require permissions, such as wearable data, Apple HealthKit, Google Health Connect, device sensors, Android Accessibility Tracking, notifications, or caregiver sharing. You may decline or revoke permissions. Some features may not work without the relevant permission. In the current beta, Accessibility Tracking is required to complete Android setup.</p>
+            <p class="legal-tray-p">You are responsible for reviewing and accepting the terms and privacy policies of third-party platforms, wearables, app stores, and integrations you choose to connect.</p>
+
+            <h3 class="legal-tray-h3">Accounts</h3>
+            <p class="legal-tray-p">You are responsible for maintaining the confidentiality of your account and for activity under your account. You must provide accurate information and keep it updated.</p>
+            <p class="legal-tray-p">If you use Google Sign-In, Apple Sign-In, or another login provider, that provider’s terms also apply.</p>
+
+            <h3 class="legal-tray-h3">User Content and Feedback</h3>
+            <p class="legal-tray-p">You may submit logs, notes, preferences, messages, feedback, or other content. You retain ownership of your content. You grant NeuraEase a limited license to process your content to provide, secure, support, and improve the service as described in our <a href="https://neuraease.com/privacy-policy" data-tray="privacy">Privacy Policy</a>.</p>
+            <p class="legal-tray-p">Do not submit content that is unlawful, harmful, abusive, misleading, infringing, or violates another person’s rights.</p>
+
+            <h3 class="legal-tray-h3">Caregiver Features</h3>
+            <p class="legal-tray-p">Caregiver or support-contact features are optional. If you enable them, you are responsible for choosing recipients and confirming that their contact details are accurate. Caregiver notifications may be delayed, missed, inaccurate, or unavailable. They are not emergency alerts.</p>
+
+            <h3 class="legal-tray-h3">Research and Beta Programs</h3>
+            <p class="legal-tray-p">Beta features may be incomplete, experimental, or changed without notice. Research participation is optional and governed by separate consent materials. Do not rely on beta features for medical, safety-critical, or emergency decisions.</p>
+
+            <h3 class="legal-tray-h3">Acceptable Use</h3>
+            <p class="legal-tray-p">You may not misuse NeuraEase, interfere with its operation, reverse engineer restricted parts of the service, access data without authorization, upload malicious code, harass others, use the service for surveillance, or use NeuraEase to make medical, insurance, employment, credit, or other eligibility decisions about another person.</p>
+
+            <h3 class="legal-tray-h3">Intellectual Property</h3>
+            <p class="legal-tray-p">NeuraEase, including its software, designs, content, trademarks, models, workflows, and documentation, is owned by NeuraEase or its licensors. These Terms do not transfer ownership to you.</p>
+            <p class="legal-tray-p">You may use NeuraEase only for personal, non-commercial use unless we agree otherwise in writing.</p>
+
+            <h3 class="legal-tray-h3">Paid Features</h3>
+            <p class="legal-tray-p">If NeuraEase offers paid features, subscription terms, pricing, renewal periods, cancellation rights, and refund rules will be shown before purchase. App store purchases may be handled by Apple, Google, or another platform, and their payment terms may apply.</p>
+
+            <h3 class="legal-tray-h3">Disclaimers</h3>
+            <p class="legal-tray-p">NeuraEase is provided “as is” and “as available.” We do not warrant that the service will be uninterrupted, error-free, accurate, or suitable for your particular needs. Wearables, sensors, algorithms, and context signals can be inaccurate or unavailable.</p>
+
+            <h3 class="legal-tray-h3">Limitation of Liability</h3>
+            <p class="legal-tray-p">To the fullest extent permitted by law, NeuraEase will not be liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of data, profits, goodwill, or business opportunities. Our total liability for any claim will not exceed the greater of the amount you paid to NeuraEase in the 12 months before the claim or USD 100.</p>
+            <p class="legal-tray-p">Nothing in these Terms limits liability that cannot legally be limited.</p>
+
+            <h3 class="legal-tray-h3">Termination</h3>
+            <p class="legal-tray-p">You may stop using NeuraEase at any time. We may suspend or terminate access if you violate these Terms, create risk, misuse the service, or if we discontinue the service.</p>
+            <p class="legal-tray-p">You may request account deletion through the app where available, at <a href="https://www.neuraease.com/account-deletion" target="_blank" rel="noopener noreferrer">https://www.neuraease.com/account-deletion</a>, or by emailing <a href="mailto:email@neuraease.in?subject=Delete%20my%20NeuraEase%20account">email@neuraease.in</a> from the email address linked to your account with the subject line <code>Delete my NeuraEase account</code>.</p>
+
+            <h3 class="legal-tray-h3">Governing Law</h3>
+            <p class="legal-tray-p">These Terms are governed by the laws of Delaware, United States, unless mandatory consumer law in your location provides otherwise.</p>
+
+            <h3 class="legal-tray-h3">Changes</h3>
+            <p class="legal-tray-p">We may update these Terms. If changes are material, we will provide notice where required. Continued use after changes means you accept the updated Terms.</p>
+
+            <h3 class="legal-tray-h3">Contact</h3>
+            <p class="legal-tray-p">For privacy, legal, or account-deletion communications, contact us at <a href="mailto:email@neuraease.in">email@neuraease.in</a>. Please include <code>NeuraEase Privacy</code>, <code>NeuraEase Legal</code>, or <code>Delete my NeuraEase account</code> in the subject line, as applicable.</p>
+
+            <h2 class="legal-tray-h2 legal-tray-h2--spaced">Delete Your NeuraEase Account</h2>
+            <p class="legal-tray-meta">Last updated: June 4, 2026</p>
+            <p class="legal-tray-p">You may request deletion of your NeuraEase account and associated personal data through the app where available, at <a href="https://www.neuraease.com/account-deletion" target="_blank" rel="noopener noreferrer">https://www.neuraease.com/account-deletion</a>, or by emailing <a href="mailto:email@neuraease.in?subject=Delete%20my%20NeuraEase%20account">email@neuraease.in</a> from the email address linked to your account.</p>
+            <p class="legal-tray-p">Please include <code>Delete my NeuraEase account</code> in the subject line.</p>
+            <p class="legal-tray-p">We may ask you to verify your identity before deleting the account. After verification, we will delete or de-identify account data within a reasonable period, typically within 30 days, unless we must retain limited information for legal, security, fraud-prevention, or dispute-resolution reasons. Backup copies may remain for a limited period, typically up to 90 days.</p>
+            <p class="legal-tray-p">If you are a parent or legal guardian requesting deletion of a minor’s account or data, please state that in your request so we can verify authority and process the request appropriately.</p>
+          </div>
+            <div class="legal-tray-scroll legal-tray-panel" data-panel="privacy" id="legal-panel-privacy" hidden>
+              <h1 class="legal-tray-title" id="legal-tray-title-privacy">Privacy Policy</h1>
+
+              <h2 class="legal-tray-h2">NeuraEase Privacy Policy</h2>
+              <p class="legal-tray-meta">Last updated: September 13, 2026</p>
+
+              <p class="legal-tray-p">NeuraEase Inc. (“NeuraEase,” “we,” “us,” or “our”) is responsible for the NeuraEase website, mobile applications, waitlist, beta programs, and related services. Brain Morph Technologies Pvt. Ltd. may support NeuraEase as an affiliate, development, operations, or support entity. NeuraEase provides a wellness technology service that helps users understand patterns in nervous-system load using wearable, mobile, contextual, and user-provided information.</p>
+              <p class="legal-tray-p">This Privacy Policy explains how we collect, use, disclose, retain, and protect information when you use our website, mobile applications, waitlist, beta programs, and related services.</p>
+              <p class="legal-tray-p">NeuraEase is not an emergency service, medical device, diagnostic tool, or substitute for professional medical care. We do not diagnose, treat, cure, or prevent any disease or medical condition.</p>
+
+              <h3 class="legal-tray-h3">Information We Collect</h3>
+              <p class="legal-tray-p">We collect information depending on how you use NeuraEase and which permissions you grant.</p>
+              <p class="legal-tray-p"><strong>Account and contact information:</strong> name, email address, login identifiers, parent or guardian contact information where required, support messages, waitlist submissions, and communication preferences.</p>
+              <p class="legal-tray-p"><strong>Google Sign-In information:</strong> if you choose Google Sign-In, we collect the basic Google account information needed to create or access your account, such as your name, email address, profile image if available, and Google account identifier. For v1, we do not request Google Calendar, Gmail, Drive, Google Fit, or other Google content scopes.</p>
+              <p class="legal-tray-p"><strong>Apple Sign-In information:</strong> if you choose Apple Sign-In, we collect the basic Apple account information needed to create or access your account, such as your Apple login identifier, email address if shared, private relay email address if you use Hide My Email, and name if Apple provides it during first sign-in.</p>
+              <p class="legal-tray-p"><strong>Health and wellness information:</strong> with your permission, NeuraEase may collect or process health and wellness signals such as heart rate, heart rate variability, sleep, activity, movement, exercise, recovery-related signals, stress or load indicators made available by supported wearables, Apple HealthKit, Google Health Connect, or other health data sources you authorize.</p>
+              <p class="legal-tray-p"><strong>Device, sensor, and context information:</strong> device type, operating system, app version, permission status, time zone, approximate device state, motion or activity signals, ambient light, ambient sound level in decibels where supported, and other device-derived context.</p>
+              <p class="legal-tray-p"><strong>Microphone (ambient sound level):</strong> if you allow microphone access, NeuraEase periodically records about two seconds of audio on your device, calculates the sound level in decibels, and immediately deletes the recording. Only the decibel level is kept. Audio recordings are never uploaded, stored, or used to identify speech.</p>
+              <p class="legal-tray-p"><strong>Location information:</strong> if you allow location access, NeuraEase collects your device’s precise location (latitude, longitude, and accuracy), including in the background while the app is closed. Background collection requires “Always” access on iOS or “Allow all the time” access on Android. NeuraEase samples location about every 12 minutes, and more often for short periods while you are travelling; it does not track you continuously. Location is optional and is not collected unless you grant permission. See “Location Data” below for how we use it.</p>
+              <p class="legal-tray-p"><strong>Calendar information:</strong> if you allow calendar access, NeuraEase reads events from the calendars stored on your device and collects only each event’s start and end time, whether it is an all-day event, the name of the calendar it belongs to, and the number of attendees. We do not collect event titles, attendee names or contact details, event locations, or notes. Calendar access is optional.</p>
+              <p class="legal-tray-p"><strong>Accessibility Tracking metrics (Android):</strong> When you enable Accessibility Tracking, NeuraEase collects app-switch timing and time spent in the prior app; the time and type of screen interactions, such as clicks, focus changes, and scrolling; and typing-session metrics, including character count, backspace count, duration, typing rate, and error rate. We do not collect or store the content you type. We do not store or sync the names of other apps; we replace them with an anonymous label before storage and sync. We use these metrics to provide personalised, non-diagnostic behavioral and sensory load insights. These metrics may be stored on your device and synced to NeuraEase’s account-linked service infrastructure to provide this feature. We do not use or share these metrics for advertising, marketing, sale, or social sharing. You can choose not to enable Accessibility Tracking. In the current beta, Accessibility Tracking is required to complete setup; choosing not to enable it means setup cannot be completed. Disabling the service in Android Settings stops future Accessibility Tracking collection but does not automatically delete data already collected. You may request deletion under this Policy.</p>
+              <p class="legal-tray-p"><strong>User-provided logs and preferences:</strong> check-ins, overload or overwhelm logs, notes, selected neurodivergent or sensitivity profiles, support preferences, dismissed prompts, caregiver settings, feedback, and research participation choices.</p>
+              <p class="legal-tray-p"><strong>Caregiver or support contact information:</strong> if you configure caregiver features, we may collect the caregiver’s name, relationship, contact details, notification preferences, and the information you choose to share with them.</p>
+              <p class="legal-tray-p"><strong>Website, analytics, advertising, and cookie data:</strong> IP address, browser type, referring pages, pages viewed, device identifiers, cookie identifiers, and interactions with our public website. We may use analytics, pixels, cookies, and advertising tools on public marketing pages to understand site use, measure campaigns, and reach or create advertising audiences based on general website interactions, where legally permitted and subject to required consent. We do not intentionally send health data, wearable data, app health logs, onboarding health-permission data, caregiver data, research data, or sensitive user-submitted health/profile details to advertising platforms.</p>
+
+              <h3 class="legal-tray-h3">How We Use Information</h3>
+              <p class="legal-tray-p">We use information to:</p>
+              <ul class="legal-tray-list">
+                <li>create and manage accounts;</li>
+                <li>provide wellness insights, load estimates, context-aware support suggestions, and app functionality;</li>
+                <li>connect to authorized wearable, HealthKit, Health Connect, or device data sources;</li>
+                <li>personalize thresholds, preferences, notifications, and support recommendations;</li>
+                <li>maintain safety guardrails and non-diagnostic language;</li>
+                <li>provide customer support;</li>
+                <li>send service notices, security alerts, waitlist updates, and product communications;</li>
+                <li>understand website and waitlist interest, measure campaigns, and improve public marketing pages, where legally permitted;</li>
+                <li>improve reliability, usability, accessibility, and security;</li>
+                <li>conduct internal analytics using privacy-protective methods;</li>
+                <li>comply with law, enforce our terms, prevent fraud, and protect users.</li>
+              </ul>
+              <p class="legal-tray-p">We do not use health data, HealthKit data, Health Connect data, wearable data, app health logs, user health logs, caregiver data, research data, or Accessibility Tracking metrics for targeted advertising.</p>
+
+              <h3 class="legal-tray-h3">Google User Data</h3>
+              <p class="legal-tray-p">NeuraEase uses Google Sign-In only to authenticate users and create or access accounts. We do not use Google user data for advertising. We do not sell Google user data. We do not use Google user data to determine creditworthiness, insurance eligibility, employment eligibility, or surveillance.</p>
+              <p class="legal-tray-p">Our use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+              <p class="legal-tray-p">If we later request additional Google account permissions, such as Google Calendar API access, we will update this Privacy Policy and request your consent before accessing that data. Device calendar access, described above under Calendar information, reads calendars stored on your device through your operating system’s calendar permission and does not use Google APIs.</p>
+
+              <h3 class="legal-tray-h3">Apple Sign-In Data</h3>
+              <p class="legal-tray-p">NeuraEase uses Apple Sign-In only to authenticate users and create or access accounts. If you choose Hide My Email, Apple may provide a private relay email address instead of your personal email address. Apple provides name information only during the first successful sign-in, and we store it only to display and manage your account.</p>
+
+              <h3 class="legal-tray-h3">Apple HealthKit and Google Health Connect</h3>
+              <p class="legal-tray-p">If you choose to connect Apple HealthKit or Google Health Connect, you control which data types NeuraEase may read or write through your device settings and permission screens.</p>
+              <p class="legal-tray-p">On Android, NeuraEase requests read access to these Google Health Connect data types: heart rate, heart rate variability (RMSSD), resting heart rate, sleep sessions, steps, blood oxygen, blood glucose, and VO₂ max. The last three are optional and add context to AI biomarker history when available. We also request permission to read authorized data types in the background so your insights stay up to date while the app is closed. NeuraEase does not write data to Health Connect.</p>
+              <p class="legal-tray-p">We use HealthKit and Health Connect data only to provide or improve user-facing wellness features that you authorize. We do not use HealthKit or Health Connect data for advertising, marketing, or use-based data mining. We do not sell HealthKit or Health Connect data. We do not store personal health information in iCloud. We do not write false or inaccurate information into HealthKit, Health Connect, or other health management apps.</p>
+              <p class="legal-tray-p">You may revoke HealthKit or Health Connect permissions at any time through your device settings. Revoking permission may limit some NeuraEase features.</p>
+
+              <h3 class="legal-tray-h3">Location Data</h3>
+              <p class="legal-tray-p">We use location only to estimate environmental context for your wellbeing insights, such as whether you are at a usual place, in transit between places, how spread out your day has been, and local daylight and weather conditions. We derive categorical labels such as “home,” “work,” or “in transit” from your location history, and those labels are stored without coordinates.</p>
+              <p class="legal-tray-p">To look up daylight and weather conditions, we send approximate coordinates, rounded to about 0.1 degrees (roughly 11 km), to our weather data provider, Open-Meteo. We do not share your precise location with third parties, we do not use location for advertising, and we do not sell location data.</p>
+              <p class="legal-tray-p">Location samples are stored in your NeuraEase account so these insights can be computed, and are deleted when your account is deleted. You can stop location collection at any time by turning off Location in NeuraEase Settings or by changing the location permission in your device settings.</p>
+
+              <h3 class="legal-tray-h3">Android Accessibility Tracking</h3>
+              <p class="legal-tray-p">If you enable Accessibility Tracking on Android, NeuraEase uses the Android Accessibility service to collect the metrics described above. Collection does not start until you continue from the in-app disclosure and enable the service in Android Settings.</p>
+              <p class="legal-tray-p">We use this data only to provide personalised, non-diagnostic behavioral and sensory load insights. We do not collect or store the content you type. We do not use or share Accessibility Tracking metrics for advertising, marketing, sale, or social sharing.</p>
+              <p class="legal-tray-p">You can choose not to enable Accessibility Tracking. In the current beta, Accessibility Tracking is required to complete setup; choosing not to enable it means setup cannot be completed. You can disable the service later in Android Settings. Disabling it stops future collection but does not automatically delete data already collected. You may request deletion under this Policy.</p>
+
+              <h3 class="legal-tray-h3">AI and Model Processing</h3>
+              <p class="legal-tray-p">NeuraEase may use automated systems or AI-assisted processing to transform permissioned signals into structured wellness features, confidence values, support recommendations, summaries, or safety-checked explanations. We design these systems to use derived and minimized information where feasible.</p>
+              <p class="legal-tray-p">We do not allow general-purpose AI systems to train on your identifiable health data unless you have given separate, explicit consent. We do not provide raw health sensor streams to third-party AI providers for advertising or unrelated model training.</p>
+
+              <h3 class="legal-tray-h3">Research Participation</h3>
+              <p class="legal-tray-p">Research participation is optional and separate from normal app use. If we invite you to participate in research, we will provide a separate consent notice explaining the purpose, duration, data involved, risks and benefits, confidentiality, withdrawal process, and contact information. For minors, parent or guardian consent is required. Where required, we will obtain ethics, institutional, or independent review before beginning that research.</p>
+              <p class="legal-tray-p">Declining research participation will not prevent you from using ordinary NeuraEase features.</p>
+
+              <h3 class="legal-tray-h3">Sharing Information</h3>
+              <p class="legal-tray-p">We may share information only as described below:</p>
+              <p class="legal-tray-p"><strong>Service providers:</strong> cloud hosting, security, authentication, analytics, customer support, email delivery, app infrastructure, and similar vendors who process information for us under contractual obligations.</p>
+              <p class="legal-tray-p"><strong>Wearable and platform providers:</strong> when you choose to connect or sync data with third-party services, their own terms and privacy policies apply.</p>
+              <p class="legal-tray-p"><strong>Weather data provider:</strong> approximate coordinates, rounded as described in Location Data, to look up daylight and weather conditions.</p>
+              <p class="legal-tray-p"><strong>Caregivers or support contacts:</strong> only if you configure sharing or notifications.</p>
+              <p class="legal-tray-p"><strong>Research partners:</strong> only with separate consent and appropriate safeguards.</p>
+              <p class="legal-tray-p"><strong>Legal and safety reasons:</strong> to comply with law, protect rights, investigate abuse, or respond to lawful requests.</p>
+              <p class="legal-tray-p"><strong>Business transfers:</strong> in connection with a merger, acquisition, financing, or sale of assets, subject to notice and applicable law.</p>
+              <p class="legal-tray-p">We do not sell personal information or consumer health data. We do not share health data for targeted advertising.</p>
+
+              <h3 class="legal-tray-h3">Minors and Parents</h3>
+              <p class="legal-tray-p">NeuraEase is not intended for children under 13. We do not knowingly collect personal information from children under 13. By downloading, accessing, creating an account for, or using NeuraEase, users represent and confirm that they are at least 13 years old. Users aged 13 to 17 may use NeuraEase only if their parent or legal guardian has reviewed our <a href="https://neuraease.com/terms-of-service" data-tray="terms">Terms of Service</a> and this Privacy Policy, has agreed to their use of NeuraEase, and will provide appropriate supervision for their use of the service.</p>
+              <p class="legal-tray-p">Parents or guardians may contact us to request access, correction, deletion, or withdrawal of consent for a minor’s information. We may ask users or parents/guardians to confirm age, authority, or permission before enabling certain features or responding to privacy requests.</p>
+
+              <h3 class="legal-tray-h3">Retention and Deletion</h3>
+              <p class="legal-tray-p">We retain personal information only as long as reasonably necessary for the purposes described in this Policy, unless a longer period is required by law.</p>
+              <p class="legal-tray-p">Account and app data is retained while your account is active. If you request deletion, we will delete or de-identify personal information associated with your account within a reasonable period, typically within 30 days, unless retention is required for legal, security, fraud-prevention, or dispute-resolution reasons. Backup copies may persist for a limited period, typically up to 90 days.</p>
+              <p class="legal-tray-p">You may request account deletion through the app where available, at <a href="https://www.neuraease.com/account-deletion" target="_blank" rel="noopener noreferrer">https://www.neuraease.com/account-deletion</a>, or by emailing <a href="mailto:email@neuraease.in?subject=Delete%20my%20NeuraEase%20account">email@neuraease.in</a> from the email address linked to your account with the subject line <code>Delete my NeuraEase account</code>.</p>
+
+              <h3 class="legal-tray-h3">Security</h3>
+              <p class="legal-tray-p">We use administrative, technical, and organizational safeguards designed to protect personal information, including encryption in transit, access controls, monitoring, and data minimization. No system is perfectly secure, and we cannot guarantee absolute security.</p>
+              <p class="legal-tray-p">If we discover a security incident involving health information, we will assess and provide notices as required by applicable law.</p>
+
+              <h3 class="legal-tray-h3">Your Choices and Rights</h3>
+              <p class="legal-tray-p">Depending on your location, you may have rights to access, correct, delete, export, restrict, object to, or withdraw consent for certain processing. You may also revoke app permissions through device settings.</p>
+              <p class="legal-tray-p">To exercise privacy rights, email <a href="mailto:email@neuraease.in?subject=NeuraEase%20Privacy">email@neuraease.in</a> and include <code>NeuraEase Privacy</code> in the subject line.</p>
+
+              <h3 class="legal-tray-h3">International Processing</h3>
+              <p class="legal-tray-p">NeuraEase may process information in the United States, India, and other countries where we or our service providers operate. We use appropriate safeguards where required for international transfers.</p>
+
+              <h3 class="legal-tray-h3">Contact</h3>
+              <p class="legal-tray-p">For privacy, legal, or account-deletion communications, contact us at <a href="mailto:email@neuraease.in">email@neuraease.in</a>. Please include <code>NeuraEase Privacy</code>, <code>NeuraEase Legal</code>, or <code>Delete my NeuraEase account</code> in the subject line, as applicable.</p>
+              <p class="legal-tray-p">Website: <a href="https://www.neuraease.com" target="_blank" rel="noopener noreferrer">https://www.neuraease.com</a></p>
+
+              <h2 class="legal-tray-h2 legal-tray-h2--spaced">NeuraEase Consumer Health Data Privacy Notice</h2>
+              <p class="legal-tray-meta">Last updated: September 13, 2026</p>
+              <p class="legal-tray-p">This Notice applies to consumer health data handled by NeuraEase Inc. (“NeuraEase,” “we,” “us,” or “our”). Brain Morph Technologies Pvt. Ltd. may support NeuraEase as an affiliate, development, operations, or support entity.</p>
+              <p class="legal-tray-p">“Consumer health data” may include information that identifies or can reasonably be linked to a person and relates to health, wellness, biometric, physiological, nervous-system, sensory, sleep, movement, or similar status.</p>
+
+              <h3 class="legal-tray-h3">Categories of Consumer Health Data We May Collect</h3>
+              <p class="legal-tray-p">Depending on your permissions, we may collect:</p>
+              <ul class="legal-tray-list">
+                <li>heart rate, heart rate variability, sleep, activity, movement, exercise, and recovery-related signals;</li>
+                <li>wearable or sensor-derived wellness signals;</li>
+                <li>Apple HealthKit or Google Health Connect data types you authorize;</li>
+                <li>user check-ins, overload logs, support preferences, and feedback;</li>
+                <li>neurodivergent, sensory, autonomic, or wellness profile selections you provide;</li>
+                <li>contextual information used to estimate load, such as time, device state, ambient decibel level, ambient light, and similar context;</li>
+                <li>location-derived context, such as being at a usual place or in transit, and calendar timing, if you allow location or calendar access;</li>
+                <li>Android Accessibility Tracking metrics you authorize, including app-switch timing, screen-interaction types, and typing-session metrics without typed text;</li>
+                <li>caregiver sharing settings and notification preferences.</li>
+              </ul>
+
+              <h3 class="legal-tray-h3">Sources</h3>
+              <p class="legal-tray-p">We may receive consumer health data from you, your device, Apple HealthKit, Google Health Connect, supported wearables, wearable SDKs, phone sensors, device location and calendar services you allow, Android Accessibility services you enable, and caregivers or support contacts you authorize.</p>
+
+              <h3 class="legal-tray-h3">Purposes</h3>
+              <p class="legal-tray-p">We collect and use consumer health data to provide NeuraEase features, estimate wellness patterns, personalize support suggestions, maintain safety guardrails, operate caregiver features you configure, provide support, improve reliability, protect security, and comply with law.</p>
+
+              <h3 class="legal-tray-h3">Sharing</h3>
+              <p class="legal-tray-p">We may share consumer health data with service providers, platform or wearable providers you authorize, caregivers you configure, research partners with separate consent, legal authorities where required, and successors in a business transfer subject to applicable law.</p>
+              <p class="legal-tray-p">Specific affiliates that may access consumer health data for NeuraEase operations include NeuraEase Inc. and Brain Morph Technologies Pvt. Ltd.</p>
+              <p class="legal-tray-p">We do not sell consumer health data. We do not share consumer health data for targeted advertising. We do not use consumer health data to determine insurance, employment, credit, housing, or eligibility decisions.</p>
+              <p class="legal-tray-p">We may use analytics, pixels, cookies, and advertising tools on public marketing pages to understand site use, measure campaigns, and reach or create advertising audiences based on general website interactions, where legally permitted and subject to required consent. We do not intentionally send consumer health data, app health logs, wearable data, HealthKit data, Health Connect data, caregiver data, research data, or sensitive user-submitted health/profile details to advertising platforms.</p>
+
+              <h3 class="legal-tray-h3">Your Rights</h3>
+              <p class="legal-tray-p">You may request access, deletion, correction, withdrawal of consent, or a list of third parties or affiliates with whom we have shared your consumer health data, where required by law.</p>
+              <p class="legal-tray-p">To exercise these rights, email <a href="mailto:email@neuraease.in?subject=NeuraEase%20Privacy">email@neuraease.in</a> and include <code>NeuraEase Privacy</code> in the subject line.</p>
+            </div>
+
+        </div>
+      </div>
+
+    </main>
+
+    <!-- iPhone 16 Pro device chrome (hidden on real phones) -->
+    <div class="chrome" aria-hidden="true">
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <span class="status-icons">
+          <svg width="19" height="12" viewBox="0 0 19 12" fill="#fff"><rect x="0" y="8" width="3.2" height="4" rx="0.9"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="0.9"/><rect x="10" y="3" width="3.2" height="9" rx="0.9"/><rect x="15" y="0" width="3.2" height="12" rx="0.9"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2.3c2.3 0 4.4.9 6 2.4.1.1.3.1.4 0l1.1-1.1c.1-.1.1-.3 0-.4C13.9 1.1 11.3 0 8.5 0S3.1 1.1 1 3.2c-.1.1-.1.3 0 .4l1.1 1.1c.1.1.3.1.4 0 1.6-1.5 3.7-2.4 6-2.4Zm0 3.8c1.3 0 2.5.5 3.4 1.3.1.1.3.1.4 0l1.1-1.1c.1-.1.1-.3 0-.4a7.3 7.3 0 0 0-9.8 0c-.1.1-.1.3 0 .4l1.1 1.1c.1.1.3.1.4 0 .9-.8 2.1-1.3 3.4-1.3Zm2.2 2.6c.1-.1.1-.3 0-.4a4.1 4.1 0 0 0-4.4 0c-.1.1-.1.3 0 .4L8.3 10.6c.1.1.3.1.4 0l2-1.9Z"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x="0.5" y="0.5" width="23" height="12" rx="3.8" stroke="#fff" opacity="0.4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2Z" fill="#fff" opacity="0.45"/></svg>
+        </span>
+      </div>
+      <div class="dynamic-island"></div>
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+
+  <!-- Prototype controls live outside the device frame -->
+  <nav class="proto-controls" aria-label="Prototype controls">
+    <div class="proto-group" role="group" aria-label="Flow part">
+      <button class="proto-btn is-active" type="button" data-part="1">1 · Intro</button>
+      <button class="proto-btn" type="button" data-part="perms">2 · Key Permissions</button>
+      <button class="proto-btn" type="button" data-part="optional">3 · Optional</button>
+      <button class="proto-btn" type="button" data-part="welcome">4 · Meet Tuno</button>
+      <button class="proto-btn" type="button" data-part="basics">5 · The Basics</button>
+    </div>
+    <div class="proto-group" id="intro-opts" role="group" aria-label="Intro option">
+      <button class="proto-btn" id="opt1-btn" type="button" data-opt="1">Option 1</button>
+      <button class="proto-btn is-active" id="opt2-btn" type="button" data-opt="2">Option 2</button>
+    </div>
+    <button class="proto-btn" id="replay" type="button">Replay</button>
+  </nav>
+  </div>
+  <script src="app.js?v=118"></script>
+</body>
+</html>
